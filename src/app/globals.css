@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --elara-ivory: #faf8f5;
+  --elara-cream: #f4efe8;
+  --elara-sand: #e7dfd4;
+  --elara-charcoal: #181716;
+  --elara-ink: #2c2926;
+  --elara-muted: #6e675f;
+  --elara-border: #dfd8ce;
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--elara-ivory);
+  color: var(--elara-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}

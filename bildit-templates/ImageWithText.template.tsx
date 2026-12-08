@@ -1,0 +1,72 @@
+"use client";
+
+import React from "react";
+
+// group { Content }
+const label = $(label:String="ATELIER CRAFTSMANSHIP");
+const heading = $(heading:String="Designed for Every Moment");
+const description = $(description:String="From dawn meetings to late-evening gallery openings, Maison Elara garments are cut from breathable Italian silks and double-faced wools that move effortlessly with you.");
+const buttonLabel = $(buttonLabel:String="Discover Our Story");
+const buttonUrl = $(buttonUrl:String="#shop-by-collection");
+// endgroup
+
+// group { Media }
+const image = $(image:Image={ url: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=85", alt: "Maison Elara editorial atelier look" });
+// endgroup
+
+// group { Layout & Styling }
+const imagePosition = $(imagePosition:String="Left");
+const textAlignment = $(textAlignment:String="Left");
+const backgroundColor = $(backgroundColor:Color="#f4efe8");
+const textColor = $(textColor:Color="#181716");
+// endgroup
+
+export default function ImageWithTextTemplate() {
+  const imageSrc = (typeof image === "string" ? image : image?.url) || "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=85";
+  const imageAlt = (typeof image === "object" && image?.alt) || "Maison Elara editorial atelier look";
+  const isImageRight = imagePosition === "Right";
+  const alignClass = textAlignment === "Center" ? "items-center text-center" : "items-start text-left";
+
+  return (
+    <section
+      className="w-full border-t border-[#dfd8ce] py-16 sm:py-20 lg:py-24"
+      style={{ backgroundColor, color: textColor }}
+    >
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
+        <div className={`lg:col-span-6 ${isImageRight ? "lg:order-2" : "lg:order-1"}`}>
+          <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#dfd8ce] bg-[#e7dfd4]">
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+            />
+          </div>
+        </div>
+
+        <div className={`flex flex-col gap-5 lg:col-span-6 ${isImageRight ? "lg:order-1" : "lg:order-2"} ${alignClass}`}>
+          {label ? (
+            <span className="text-[11px] font-medium tracking-[0.24em] uppercase opacity-70">
+              {label}
+            </span>
+          ) : null}
+          <h2 className="font-editorial max-w-lg text-3xl leading-tight font-normal sm:text-4xl lg:text-5xl">
+            {heading}
+          </h2>
+          {description ? (
+            <p className="max-w-lg text-sm leading-relaxed opacity-80 sm:text-base">
+              {description}
+            </p>
+          ) : null}
+          {buttonLabel ? (
+            <a
+              href={buttonUrl || "#shop-by-collection"}
+              className="mt-2 inline-flex items-center justify-center border border-[#181716] bg-[#181716] px-7 py-3.5 text-xs font-medium tracking-[0.16em] text-[#faf8f5] uppercase transition-colors hover:bg-transparent hover:text-[#181716]"
+            >
+              {buttonLabel}
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}

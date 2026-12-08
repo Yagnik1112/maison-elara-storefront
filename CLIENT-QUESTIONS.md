@@ -1,0 +1,8 @@
+# Technical Questions for Josh & the BILDIT Engineering Team
+
+1. **Additional POC Sandbox / Channel**: Our Growth Trial org (`org-bildit-urbanavenuepo-b9349a680460`) has `maxChannels: 1`, which is already occupied by `org-bildit-urbanavenuepo-b9349a680460-web`. Can we provision a second Developer Sandbox or temporary 2nd web channel for the Maison Elara POC?
+2. **Production Publishing During POC**: Since the Growth Trial production endpoint returns empty results outside the Live Editor, can BILDIT temporarily enable live storefront publishing on our POC sandbox so the client can test end-to-end publishing without a code deploy?
+3. **Supported `$(...)` Field Types**: Can BILDIT confirm the full official list of supported `$(var:Type=default)` types (specifically `Dropdown[...]`, `Link`, `Image` object `{ url, alt }` vs string URL, and `RichText`)?
+4. **Repeatable Fields & Dynamic Sections**: Are repeatable array fields planned for `$(...)` templates, and is **Pages** (`/pages/all`) the recommended way for merchants to add, remove, and reorder full homepage sections dynamically?
+5. **Native Shopify Connector**: What is the recommended setup for BILDIT's `E-Commerce -> Products / Categories` sync with Shopify Headless stores, and can it expose a native Shopify collection/product picker inside custom templates?
+6. **SDK Middleware & Next.js Versions**: Can you confirm the officially supported Next.js / React version matrix for `@bildit-platform/nextjs@0.7.6` and whether `enhanceMiddlewareWithBildit` is safe in Next.js Edge Runtime when imported from `"@bildit-platform/nextjs"`?
